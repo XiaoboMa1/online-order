@@ -1,0 +1,173 @@
+<template>
+  <view 
+	class="article-section" 
+	:style="{
+		'margin-left': item.bgMargin + 'px', 
+		'margin-right': item.bgMargin + 'px', 
+		'margin-top': item.pageMargin + 'px'}"
+	>
+    <view class="section-header">
+      <text class="section-title">精选文章</text>
+    </view>
+    <view class="article-list">
+      <view
+        v-for="(article, index) in articles"
+        :key="index"
+        class="article-item"
+        @click="handleArticleClick(article)"
+      >
+        <view class="article-image">
+          <image :src="article.img ? article.img : defaultImg" mode="widthFix"></image>
+        </view>
+        <view class="article-info">
+          <text class="article-title">{{ article.title }}</text>
+          <text class="article-desc">{{ article.desc }}</text>
+          <view class="article-meta">
+            <text class="article-date">{{ article.createTime.replace("T", " ") }}</text>
+            <text class="article-views">{{ article.views }} 阅读</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script>
+import { BASE_URL } from '@/config/app';
+export default {
+  name: 'ArticleSection',
+  props: {
+  	item: {
+  	  type: Object,
+  	  default: {}
+  	}
+  },
+  data() {
+	return {
+		articles: [],
+		defaultImg: BASE_URL + '/home/default.png'
+	}
+  },
+  mounted() {
+  	this.getArticleList()
+  },
+  methods: {
+    // 获取文章列表
+	async getArticleList() {
+		let res = await this.$api.home.getArticleList.get({num: this.item.num, cateId: this.item.cate_id})
+		this.articles = res.data
+	},
+	handleArticleClick(article) {
+		uni.navigateTo({
+			url: '/pages/article/detail?id=' + article.id
+		})
+	}
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #333;
+  padding-top: 20rpx;
+}
+
+.dark-theme .section-title {
+  color: #fff;
+}
+
+.more-btn {
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* 精选文章 */
+.article-section {
+  padding: 5px 16PX 10px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.dark-theme .article-section {
+  background-color: #2a2a2a;
+}
+
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+  /* 确保内容正确包裹 */
+  overflow: hidden;
+}
+
+.article-item {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.article-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.article-info {
+  flex: 1;
+}
+
+.article-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.dark-theme .article-title {
+  color: #fff;
+}
+
+.article-desc {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.dark-theme .article-desc {
+  color: #aaa;
+}
+
+.article-meta {
+  display: flex;
+  gap: 12px;
+}
+
+.article-date, .article-views {
+  font-size: 12px;
+  color: #999;
+}
+</style>

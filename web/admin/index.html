@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="icon" href="/favicon.ico">
+		<title>%VITE_APP_TITLE%</title>
+		<!-- 确保在Vite环境下正确加载配置文件 -->
+		<script type="text/javascript">
+			// 使用同步方式加载配置文件，避免异步问题
+			document.write("<script src='/config.js?" + new Date().getTime() + "'><\/script>");
+		</script>
+		<link rel="stylesheet" href="/src/style/loading.css">
+	</head>
+	<body>
+		<noscript>
+			<strong>We're sorry but %VITE_APP_TITLE% doesn't work properly without JavaScript
+				enabled. Please enable it to continue.</strong>
+		</noscript>
+		<script type="text/javascript">
+			var dark = window.localStorage.getItem('APP_DARK');
+			if(dark){
+				document.documentElement.classList.add("dark")
+			}
+		</script>
+		<div id="app" class="aminui">
+			<div class="app-loading">
+				<div class="app-loading__loader">
+					<div class="loader-circle">
+						<div class="loader-circle-inner"></div>
+					</div>
+					<div class="loader-particles">
+						<div class="particle particle-1"></div>
+						<div class="particle particle-2"></div>
+						<div class="particle particle-3"></div>
+						<div class="particle particle-4"></div>
+						<div class="particle particle-5"></div>
+						<div class="particle particle-6"></div>
+					</div>
+				</div>
+				<div class="app-loading__title">%VITE_APP_TITLE%</div>
+				<div class="app-loading__progress">
+					<div class="progress-bar">
+						<div class="progress-fill"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+	<div id="versionCheck" style="display: none;position: absolute;z-index: 99;top:0;left:0;right:0;bottom:0;padding:40px;background:rgba(255,255,255,0.9);color: #333;">
+		<h2 style="line-height: 1;margin: 0;font-size: 24px;">当前使用的浏览器内核版本过低 :(</h2>
+		<p style="line-height: 1;margin: 0;font-size: 14px;margin-top: 20px;opacity: 0.8;">当前版本：<span id="versionCheck-type">--</span> <span id="versionCheck-version">--</span></p>
+		<p style="line-height: 1;margin: 0;font-size: 14px;margin-top: 10px;opacity: 0.8;">最低版本要求：Chrome 71+、Firefox 65+、Safari 12+、Edge 97+。</p>
+		<p style="line-height: 1;margin: 0;font-size: 14px;margin-top: 10px;opacity: 0.8;">请升级浏览器版本，或更换现代浏览器，如果你使用的是双核浏览器,请切换到极速/高速模式。</p>
+	</div>
+	<script type="text/javascript">
+	function getBrowerInfo(){
+		var userAgent = window.navigator.userAgent;
+		var browerInfo = {
+			type: 'unknown',
+			version: 'unknown',
+			userAgent: userAgent
+		};
+		if(document.documentMode){
+			browerInfo.type = "IE"
+			browerInfo.version = document.documentMode + ''
+		}else if(indexOf(userAgent, "Firefox")){
+			browerInfo.type = "Firefox"
+			browerInfo.version = userAgent.match(/Firefox\/([\d.]+)/)[1]
+		}else if(indexOf(userAgent, "Opera")){
+			browerInfo.type = "Opera"
+			browerInfo.version = userAgent.match(/Opera\/([\d.]+)/)[1]
+		}else if(indexOf(userAgent, "Edg")){
+			browerInfo.type = "Edg"
+			browerInfo.version = userAgent.match(/Edg\/([\d.]+)/)[1]
+		}else if(indexOf(userAgent, "Chrome")){
+			browerInfo.type = "Chrome"
+			browerInfo.version = userAgent.match(/Chrome\/([\d.]+)/)[1]
+		}else if(indexOf(userAgent, "Safari")){
+			browerInfo.type = "Safari"
+			browerInfo.version = userAgent.match(/Safari\/([\d.]+)/)[1]
+		}
+		return browerInfo
+	}
+    function indexOf(userAgent, brower) {
+        return userAgent.indexOf(brower) > -1
+    }
+	function isSatisfyBrower(){
+		var minVer = {
+			"Chrome": 71,
+			"Firefox": 65,
+			"Safari": 12,
+			"Edg": 97,
+			"IE": 999
+		}
+		var browerInfo = getBrowerInfo()
+		var materVer = browerInfo.version.split('.')[0]
+        return materVer >= minVer[browerInfo.type]
+	}
+	if(!isSatisfyBrower()){
+		document.getElementById('versionCheck').style.display = 'block';
+		document.getElementById('versionCheck-type').innerHTML = getBrowerInfo().type;
+		document.getElementById('versionCheck-version').innerHTML = getBrowerInfo().version;
+	}
+
+	// 添加一个函数用于隐藏加载界面
+	function hideAppLoading() {
+		const appLoading = document.querySelector('.app-loading');
+		if (appLoading) {
+			appLoading.classList.add('hidden');
+			// 等待过渡动画完成后移除元素
+			setTimeout(() => {
+				if (appLoading.parentNode) {
+					appLoading.parentNode.removeChild(appLoading);
+				}
+			}, 300);
+		}
+	}
+
+	// 页面加载完成后尝试隐藏加载界面
+	window.addEventListener('load', function() {
+		// 延迟一段时间确保Vue应用已经挂载
+		setTimeout(hideAppLoading, 1000);
+	});
+
+	// 检查 main.js 是否加载
+	setTimeout(() => {
+		if (typeof window.Vue === 'undefined') {
+			console.error("Vue 未加载");
+		}
+	}, 2000);
+	</script>
+</html>

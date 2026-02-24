@@ -1,0 +1,240 @@
+.app-loading {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	background: #fff;
+	overflow: hidden;
+	/* 添加过渡效果 */
+	transition: opacity 0.3s ease-out;
+}
+
+.app-loading.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.app-loading::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	animation: backgroundPulse 8s ease-in-out infinite;
+}
+
+.app-loading__logo {
+	margin-bottom: 40px;
+	z-index: 10;
+	animation: logoFloat 3s ease-in-out infinite;
+}
+
+.app-loading__logo img {
+	width: 90px;
+	height: 90px;
+	vertical-align: bottom;
+	border-radius: 50%;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.app-loading__loader {
+	position: relative;
+	width: 120px;
+	height: 120px;
+	z-index: 10;
+}
+
+.loader-circle {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 80px;
+	height: 80px;
+}
+
+.loader-circle-inner {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 3px solid rgba(255, 255, 255, 0.1);
+	border-top: 3px solid #409eff;
+	animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+	box-shadow: 0 0 20px rgba(64, 158, 255, 0.5);
+}
+
+.loader-particles {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.particle {
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #409eff;
+	box-shadow: 0 0 10px rgba(64, 158, 255, 0.8);
+}
+
+.particle-1 {
+	top: 50%;
+	left: 0;
+	animation: orbit 2s linear infinite;
+}
+
+.particle-2 {
+	top: 0;
+	left: 50%;
+	animation: orbit 2s linear infinite 0.33s;
+}
+
+.particle-3 {
+	top: 50%;
+	right: 0;
+	animation: orbit 2s linear infinite 0.66s;
+}
+
+.particle-4 {
+	bottom: 0;
+	left: 50%;
+	animation: orbit 2s linear infinite 0.99s;
+}
+
+.particle-5 {
+	top: 25%;
+	left: 25%;
+	animation: orbit 2s linear infinite 1.32s;
+}
+
+.particle-6 {
+	bottom: 25%;
+	right: 25%;
+	animation: orbit 2s linear infinite 1.65s;
+}
+
+.app-loading__title {
+	font-size: 28px;
+	color: #333;
+	margin-top: 40px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+	z-index: 10;
+	animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.app-loading__progress {
+	width: 200px;
+	margin-top: 30px;
+	z-index: 10;
+}
+
+.progress-bar {
+	width: 100%;
+	height: 4px;
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.progress-fill {
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, #409eff, #66b1ff);
+	border-radius: 2px;
+	animation: progress 3s ease-in-out infinite;
+	box-shadow: 0 0 10px rgba(64, 158, 255, 0.8);
+}
+
+.dark .app-loading {
+	background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.dark .loader-circle-inner {
+	border-top: 3px solid #4facfe;
+	box-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+}
+
+.dark .particle {
+	background: #4facfe;
+	box-shadow: 0 0 10px rgba(79, 172, 254, 0.8);
+}
+
+.dark .app-loading__title {
+	color: #4facfe;
+	text-shadow: 0 2px 10px rgba(79, 172, 254, 0.3);
+}
+
+.dark .progress-fill {
+	background: linear-gradient(90deg, #4facfe, #00f2fe);
+	box-shadow: 0 0 10px rgba(79, 172, 254, 0.8);
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes orbit {
+	0% {
+		transform: rotate(0deg) translateX(40px) rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		transform: rotate(360deg) translateX(40px) rotate(-360deg);
+		opacity: 1;
+	}
+}
+
+@keyframes logoFloat {
+	0%, 100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
+@keyframes titleGlow {
+	0% {
+		opacity: 0.8;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes progress {
+	0% {
+		width: 0%;
+	}
+	50% {
+		width: 70%;
+	}
+	100% {
+		width: 100%;
+	}
+}
+
+@keyframes backgroundPulse {
+	0%, 100% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 0.6;
+	}
+}

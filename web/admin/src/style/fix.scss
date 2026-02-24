@@ -1,0 +1,583 @@
+/* 覆盖element-plus样式 */
+
+:root {
+	--el-color-primary: #409EFF;
+	--el-color-primary-light-1: #53a7ff;
+	--el-color-primary-light-2: #66b1ff;
+	--el-color-primary-light-3: #79bbff;
+	--el-color-primary-light-4: #8cc4ff;
+	--el-color-primary-light-5: #9fceff;
+	--el-color-primary-light-6: #b2d8ff;
+	--el-color-primary-light-7: #c5e1ff;
+	--el-color-primary-light-8: #d8ebff;
+	--el-color-primary-light-9: #ebf5ff;
+	--el-color-primary-dark-1: #398ee5;
+	--el-color-primary-dark-2: #337ecc;
+	--el-color-primary-dark-3: #2c6eb2;
+	--el-color-primary-dark-4: #265e99;
+	--el-color-primary-dark-5: #204f7f;
+	--el-color-primary-dark-6: #193f66;
+	--el-color-primary-dark-7: #132f4c;
+	--el-color-primary-dark-8: #0c1f32;
+	--el-color-primary-dark-9: #060f19;
+}
+
+.el-menu {border: none!important;}
+.el-menu .el-menu-item a {color: inherit;text-decoration: none;display: block;width:100%;height:100%;position: absolute;top:0px;left:0px;}
+.el-form-item-msg {font-size: 12px;color: #999;clear: both;width: 100%;}
+.el-container {height: 100%;}
+.el-aside {border-right: 1px solid var(--el-border-color-light);}
+.el-container + .el-aside {border-right: 0;border-left: 1px solid var(--el-border-color-light);}
+.el-header {background: #fff;border-bottom: 1px solid var(--el-border-color-light);padding:13px 15px;display: flex;justify-content: space-between;align-items: center;}
+.el-header .left-panel {display: flex;align-items: center;}
+.el-header .right-panel {display: flex;align-items: center;}
+.el-header .right-panel > * + * {margin-left:10px;}
+.el-footer {background: #fff;border-top: 1px solid var(--el-border-color-light);padding:13px 15px;height: 51px;}
+.el-main {padding:15px;}
+
+/* 全局卡片样式 */
+.el-main .box-card {
+	border-radius: 8px;
+	border: none;
+	overflow: hidden;
+}
+
+/* 全局搜索区域样式 */
+.el-main .search-box {
+	padding: 20px;
+	background-color: #fff;
+	border-radius: 6px;
+	margin-bottom: 20px;
+}
+
+.el-main .el-button-group {
+	margin-bottom: 20px;
+}
+
+.el-main .el-button-group .el-button {
+	font-size: 14px;
+	padding: 8px 20px;
+	transition: all 0.3s;
+}
+
+/* 修复按钮组圆角样式 - 第一个按钮左圆角，最后一个按钮右圆角，中间按钮无圆角 */
+.el-main .el-button-group .el-button:first-child {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+	border-radius: 4px 0 0 4px;
+}
+
+.el-main .el-button-group .el-button:last-child {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	border-radius: 0 4px 4px 0;
+}
+
+.el-main .el-button-group .el-button:not(:first-child):not(:last-child) {
+	border-radius: 0;
+}
+
+.el-main .el-button-group .el-button:hover {
+	transform: translateY(-2px);
+}
+
+/* 全局表单样式 */
+.el-main .demo-form-inline {
+	background-color: #f9f9f9;
+	padding: 15px;
+	border-radius: 6px;
+	margin-top: 15px !important;
+}
+
+.el-main .demo-form-inline .el-form-item {
+	margin-bottom: 15px;
+}
+
+.el-main .demo-form-inline .el-form-item:last-child {
+	margin-bottom: 0;
+}
+
+.el-main .demo-form-inline .el-form-item:last-child {
+	margin-top: -17px;
+}
+
+/* 全局分隔线样式 */
+.el-main .el-card div[style*="border-bottom"] {
+	border-color: #eaeef2 !important;
+}
+
+/* 全局操作按钮区域样式 */
+.el-main .el-card .el-button {
+	border-radius: 4px;
+	font-size: 14px;
+	padding: 8px 15px;
+	transition: all 0.3s;
+}
+
+.el-main .el-card .el-button:hover {
+	transform: translateY(-2px);
+}
+
+/* 全局分页组件样式 */
+.el-main .el-pagination {
+	text-align: right;
+	padding-right: 20px;
+}
+.el-main.nopadding {padding:0;background: #fff;}
+.el-drawer__body {overflow: auto;padding:0;}
+.el-popconfirm__main {margin: 14px 0;}
+.el-card__header {border-bottom: 0;font-size: 17px;font-weight: bold;padding:15px 20px 0px 20px;}
+.el-dialog__title {font-size: 17px;font-weight: bold;}
+.el-drawer__header>:first-child {font-size: 17px;font-weight: bold;}
+.el-tree.menu .el-tree-node__content {height:36px;}
+.el-tree.menu .el-tree-node__content .el-tree-node__label .icon {margin-right: 5px;}
+.el-progress__text {font-size: 12px!important;}
+.el-progress__text i {font-size: 14.4px!important;}
+.el-step.is-horizontal .el-step__line {height:1px;}
+.el-step__title {font-size: 14px;}
+.drawerBG {background: #f6f8f9;}
+.el-button+.el-dropdown {margin-left: 10px;}
+.el-button-group+.el-dropdown {margin-left: 10px;}
+.el-tag+.el-tag {margin-left: 10px;}
+.el-button-group+.el-button-group {margin-left: 10px;}
+.el-tabs__nav-wrap::after {height: 1px;}
+.el-table th.is-sortable {transition: .1s;}
+.el-table th.is-sortable:hover {background: #eee;}
+.el-table .el-table__body-wrapper {background: #f6f8f9;}
+.el-col .el-card {margin-bottom: 15px;}
+.el-main {flex-basis: 100%;}
+.el-main > .scTable .el-table--border::before {display: none;}
+.el-main > .scTable .el-table--border::after {display: none;}
+.el-main > .scTable .el-table--border .el-table__inner-wrapper::after {display: none;}
+.el-main > .scTable .el-table__border-left-patch {display: none;}
+.el-main > .scTable .el-table--border .el-table__inner-wrapper tr:first-child td:first-child {border-left: 0;}
+.el-main > .scTable .el-table--border .el-table__inner-wrapper tr:first-child th:first-child {border-left: 0;}
+.el-table.el-table--large {font-size: 14px;}
+.el-table.el-table--small {font-size: 12px;}
+.el-table {
+	font-size: 13px;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.el-table th {
+	background-color: #f5f7fa !important;
+	color: #606266;
+	font-weight: 600;
+	padding: 12px 0;
+	border-bottom: 2px solid #eaeef2;
+}
+
+.el-table td {
+	padding: 15px 0;
+	border-bottom: 1px solid #f0f2f5;
+}
+
+.el-table .el-table__row {
+	transition: all 0.3s;
+}
+
+.el-table .el-table__row:hover {
+	background-color: #f5f7fa !important;
+}
+
+/* 表格内容样式 */
+.id-badge {
+	background-color: #f0f2f5;
+	color: #606266;
+	padding: 2px 6px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.product-image-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.product-image-container .el-image {
+	transition: all 0.3s;
+	cursor: pointer;
+	border-radius: 6px;
+}
+
+.product-image-container .el-image:hover {
+	transform: scale(1.1);
+}
+
+.image-error {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 50px;
+	height: 50px;
+	background-color: #f5f7fa;
+	color: #c0c4cc;
+	border-radius: 6px;
+	font-size: 18px;
+}
+
+.product-name {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.name-text {
+	font-weight: 500;
+	color: #303133;
+	line-height: 1.4;
+}
+
+.product-type {
+	display: flex;
+	align-items: center;
+}
+
+.category-tag {
+	background-color: #ecf5ff;
+	color: #409eff;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.price-text {
+
+	color: #303133;
+	font-size: 14px;
+}
+
+.sales-info {
+	display: flex;
+	align-items: baseline;
+	gap: 2px;
+}
+
+.sales-number {
+
+	color: #303133;
+	font-size: 14px;
+}
+
+.sales-label {
+	font-size: 12px;
+	color: #909399;
+}
+
+.stock-info {
+	display: flex;
+	align-items: baseline;
+	gap: 2px;
+}
+
+.stock-number {
+
+	color: #303133;
+	font-size: 14px;
+}
+
+.stock-label {
+	font-size: 12px;
+	color: #909399;
+}
+
+.low-stock .stock-number {
+	color: #303133;
+}
+
+.low-stock::after {
+	content: "⚠️";
+	margin-left: 4px;
+	font-size: 12px;
+}
+
+.status-container {
+	display: flex;
+	justify-content: center;
+}
+
+.action-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+}
+
+.action-buttons .el-button {
+	transition: all 0.3s;
+}
+
+.action-buttons .el-button:hover {
+	transform: translateY(-2px);
+}
+
+.el-radio-button__inner {font-size: 12px;}
+.el-checkbox-button__inner {font-size: 12px;}
+.el-sub-menu .el-icon {font-size: 17px;}
+.el-sub-menu .el-sub-menu__icon-arrow {font-size: 12px;}
+
+.adminui-tags li:hover {background-color: var(--el-color-primary-light-9);}
+.adminui-tags li.active {background-color: var(--el-color-primary)!important;}
+.contextmenu li:hover {background-color: var(--el-color-primary-light-9)!important;color: var(--el-color-primary-light-2)!important;}
+.data-box .item-background {background-color: var(--el-color-primary)!important;}
+.layout-setting,.diy-grid-setting {background-color: var(--el-color-primary)!important;}
+
+/* 覆盖tinymce样式 */
+.sceditor .tox-tinymce {border: 1px solid #DCDFE6;border-radius: 0;}
+body .tox-tinymce-aux {z-index: 5700;}
+
+/* 优化左侧菜单样式 */
+.aminui-side {
+	width: 180px !important; /* 从210px减少到180px，收窄二级菜单 */
+	box-shadow: 2px 0 10px 0 rgba(29,35,41,.08) !important; /* 增强阴影效果 */
+	border-right: 1px solid #f0f2f5 !important; /* 更柔和的边框颜色 */
+}
+
+/* 优化菜单项样式 */
+.el-menu {
+	border-right: none !important;
+}
+
+.el-menu-item, .el-sub-menu__title {
+	height: 48px !important; /* 稍微增加菜单项高度，使布局更舒适 */
+	line-height: 48px !important;
+	border-bottom: 1px solid #f8f9fa !important; /* 添加更细的分割线 */
+	transition: all 0.3s ease !important; /* 添加平滑过渡效果 */
+}
+
+.el-menu-item:hover, .el-sub-menu__title:hover {
+	background-color: #f8f9fa !important;
+	color: var(--el-color-primary) !important;
+}
+
+.el-menu-item.is-active {
+	background-color: #ecf5ff !important;
+	color: var(--el-color-primary) !important;
+	font-weight: 500 !important;
+}
+
+/* 优化子菜单样式 */
+.el-sub-menu .el-menu {
+	background-color: #fafbfc !important;
+}
+
+.el-sub-menu .el-menu-item {
+	height: 44px !important;
+	line-height: 44px !important;
+	padding-left: 50px !important; /* 增加缩进，使层级更清晰 */
+	border-bottom: 1px solid #f0f2f5 !important;
+}
+
+.el-sub-menu .el-menu-item:hover {
+	background-color: #f0f7ff !important;
+}
+
+.el-sub-menu .el-menu-item.is-active {
+	background-color: #ecf5ff !important;
+	color: var(--el-color-primary) !important;
+}
+
+/* 优化菜单图标样式 */
+.el-menu-item .el-icon, .el-sub-menu__title .el-icon {
+	font-size: 16px !important;
+	margin-right: 8px !important;
+}
+
+/* 优化菜单折叠状态样式 */
+.aminui-side.isCollapse {
+	width: 65px !important;
+}
+
+.aminui-side.isCollapse .el-menu-item, .aminui-side.isCollapse .el-sub-menu__title {
+	padding: 0 20px !important;
+}
+
+/* 优化菜单滚动条样式 */
+.adminui-side-scroll::-webkit-scrollbar {
+	width: 4px !important;
+}
+
+.adminui-side-scroll::-webkit-scrollbar-thumb {
+	background-color: rgba(0, 0, 0, 0.1) !important;
+	border-radius: 2px !important;
+}
+
+.adminui-side-scroll::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 优化顶部栏样式 */
+.adminui-topbar {
+	height: 50px !important; /* 保持原有高度 */
+	background: #fff !important;
+	border-bottom: 1px solid #f0f2f5 !important; /* 更柔和的边框 */
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important; /* 更轻微的阴影 */
+	backdrop-filter: blur(10px) !important; /* 添加毛玻璃效果 */
+}
+
+/* 优化面包屑导航 */
+.adminui-topbar .el-breadcrumb {
+	margin-left: 20px !important;
+}
+
+.adminui-topbar .el-breadcrumb__item {
+	font-size: 13px !important;
+}
+
+.adminui-topbar .el-breadcrumb__inner {
+	color: #606266 !important;
+	font-weight: 400 !important;
+	transition: color 0.3s ease !important;
+}
+
+.adminui-topbar .el-breadcrumb__inner:hover {
+	color: var(--el-color-primary) !important;
+}
+
+.adminui-topbar .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+	color: #303133 !important;
+	font-weight: 500 !important;
+}
+
+.adminui-topbar .el-breadcrumb__separator {
+	color: #c0c4cc !important;
+	margin: 0 8px !important;
+}
+
+.adminui-topbar .el-breadcrumb .icon {
+	font-size: 14px !important;
+	margin-right: 6px !important;
+	color: var(--el-color-primary) !important;
+}
+
+/* 优化用户栏样式 */
+.user-bar {
+	height: 100% !important;
+}
+
+.user-bar .panel-item {
+	padding: 0 16px !important; /* 增加水平间距 */
+	height: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	position: relative !important;
+	transition: all 0.3s ease !important;
+}
+
+.user-bar .panel-item::after {
+	content: '' !important;
+	position: absolute !important;
+	bottom: 0 !important;
+	left: 50% !important;
+	width: 0 !important;
+	height: 2px !important;
+	background-color: var(--el-color-primary) !important;
+	transform: translateX(-50%) !important;
+	transition: width 0.3s ease !important;
+}
+
+.user-bar .panel-item:hover::after {
+	width: 60% !important;
+}
+
+.user-bar .panel-item:hover {
+	background: #f8f9fa !important; /* 更柔和的悬停背景 */
+}
+
+.user-bar .panel-item i {
+	font-size: 16px !important;
+	color: #606266 !important;
+	transition: color 0.3s ease !important;
+}
+
+.user-bar .panel-item:hover i {
+	color: var(--el-color-primary) !important;
+}
+
+/* 优化用户头像区域 */
+.user-bar .user-avatar {
+	height: 50px !important; /* 保持与顶部栏一致的高度 */
+	display: flex !important;
+	align-items: center !important;
+	padding: 0 16px !important;
+	border-radius: 0 !important;
+	transition: all 0.3s ease !important;
+}
+
+.user-bar .user-avatar:hover {
+	background: #f8f9fa !important;
+}
+
+.user-bar .user-avatar .el-avatar {
+	background: linear-gradient(135deg, var(--el-color-primary), var(--el-color-primary-light-3)) !important;
+	color: #fff !important;
+	font-weight: 500 !important;
+	box-shadow: 0 2px 8px rgba(64, 158, 255, 0.2) !important;
+}
+
+.user-bar .user-avatar label {
+	margin-left: 8px !important;
+	font-size: 13px !important;
+	color: #303133 !important;
+	font-weight: 500 !important;
+	cursor: pointer !important;
+}
+
+.user-bar .user-avatar .el-icon--right {
+	font-size: 12px !important;
+	color: #909399 !important;
+	transition: transform 0.3s ease !important;
+}
+
+.user-bar .user-avatar:hover .el-icon--right {
+	transform: rotate(180deg) !important;
+}
+
+/* 优化下拉菜单样式 */
+.user-bar .el-dropdown-menu {
+	border: 1px solid #f0f2f5 !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+	border-radius: 8px !important;
+	padding: 8px 0 !important;
+}
+
+.user-bar .el-dropdown-menu__item {
+	padding: 10px 20px !important;
+	font-size: 13px !important;
+	color: #606266 !important;
+	transition: all 0.3s ease !important;
+}
+
+.user-bar .el-dropdown-menu__item:hover {
+	background: #f0f7ff !important;
+	color: var(--el-color-primary) !important;
+}
+
+.user-bar .el-dropdown-menu__item.is-divided {
+	border-top: 1px solid #f0f2f5 !important;
+	margin-top: 8px !important;
+	padding-top: 12px !important;
+}
+
+/* 优化全屏按钮样式 */
+.user-bar .screen:hover {
+	color: var(--el-color-primary) !important;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+	.adminui-topbar .el-breadcrumb {
+		display: none !important;
+	}
+
+	.user-bar .panel-item {
+		padding: 0 12px !important;
+	}
+
+	.user-bar .user-avatar label {
+		display: none !important;
+	}
+}
